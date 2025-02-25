@@ -1016,11 +1016,11 @@ zabbix服务器上测试&lt;/p&gt;
 &lt;/div&gt;</description>
         </item>
         <item>
-        <title>zabbix配合网口短信终端发送短信备</title>
-        <link>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1%E5%A4%87/</link>
+        <title>zabbix配合网口短信终端发送短信</title>
+        <link>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</link>
         <pubDate>Thu, 06 Feb 2025 14:59:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1%E5%A4%87/</guid>
+        <guid>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</guid>
         <description>&lt;p&gt;zabbix发送短信有两种模式:&lt;/p&gt;
 &lt;p&gt;1.使用管理-媒介-短信功能
 需要使用串口或USB接口的短信modem，官方支持的型号有Siemens MC35、Teltonika ModemCOM/G10，默认端口/dev/ttyS0，在驱动正常的情况下直接调用串口AT指令。&lt;/p&gt;
