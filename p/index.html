@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-cn" dir="ltr">
+    <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="date = &lsquo;2025-02-25T22:00:00+08:00&rsquo; draft = true title = &lsquo;Rockylinux9.x 装Docker版ragflow,安装ollama拉取deepseek，ragflow调用deepseek&rsquo;\ncategories = &lsquo;ollama&rsquo;\n">
+<title></title>
+
+<link rel='canonical' href='http://localhost:1313/p/'>
+
+<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="">
+<meta property='og:description' content="date = &lsquo;2025-02-25T22:00:00+08:00&rsquo; draft = true title = &lsquo;Rockylinux9.x 装Docker版ragflow,安装ollama拉取deepseek，ragflow调用deepseek&rsquo;\ncategories = &lsquo;ollama&rsquo;\n">
+<meta property='og:url' content='http://localhost:1313/p/'>
+<meta property='og:site_name' content='野蔷薇的呼吸'>
+<meta property='og:type' content='article'><meta property='article:section' content='Post' />
+<meta name="twitter:title" content="">
+<meta name="twitter:description" content="date = &lsquo;2025-02-25T22:00:00+08:00&rsquo; draft = true title = &lsquo;Rockylinux9.x 装Docker版ragflow,安装ollama拉取deepseek，ragflow调用deepseek&rsquo;\ncategories = &lsquo;ollama&rsquo;\n">
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/img/avatar_hu_399efe17c10eade1.png" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">野蔷薇的呼吸</a></h1>
+            <h2 class="site-description">Hello!</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='https://github.com/kingslayermeto'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <polyline points="5 12 3 12 12 3 21 12 19 12" />
+  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
+</svg>
+
+
+
+                
+                <span>主页</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E5%85%B3%E4%BA%8E/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/archives/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>归档</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/search/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="10" cy="10" r="7" />
+  <line x1="21" y1="21" x2="15" y2="15" />
+</svg>
+
+
+
+                
+                <span>搜索</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/%E9%93%BE%E6%8E%A5/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-link" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M10 14a3.5 3.5 0 0 0 5 0l4 -4a3.5 3.5 0 0 0 -5 -5l-.5 .5" />
+  <path d="M14 10a3.5 3.5 0 0 0 -5 0l-4 4a3.5 3.5 0 0 0 5 5l.5 -.5" />
+</svg>
+
+
+
+                
+                <span>链接</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#安装docker-ce">安装Docker CE</a></li>
+    <li><a href="#替换docker源">替换docker源</a></li>
+    <li><a href="#重启docker">重启docker</a></li>
+    <li><a href="#将ragflow的docker文件夹上传至homeragflow编辑docker文件夹中的env注释掉默认的轻量版取消完整版注释取消hf镜像注释">将ragflow的docker文件夹上传至/home/ragflow，编辑docker文件夹中的.env,注释掉默认的轻量版,取消完整版注释，取消HF镜像注释</a></li>
+    <li><a href="#在homeragflowdocker目录下执行启动命令拉取docker镜像">在/home/ragflow/docker目录下执行启动命令，拉取docker镜像</a></li>
+  </ol>
+
+  <ol>
+    <li><a href="#手动ollama">手动ollama</a></li>
+    <li><a href="#删除旧库">删除旧库</a></li>
+    <li><a href="#解压ollama">解压ollama</a></li>
+    <li><a href="#启动-ollama">启动 Ollama</a></li>
+    <li><a href="#在另一个终端中验证-ollama-是否正在运行">在另一个终端中，验证 Ollama 是否正在运行：</a></li>
+    <li><a href="#为-ollama-创建用户和组">为 Ollama 创建用户和组</a></li>
+    <li><a href="#创建服务文件-etcsystemdsystemollamaservice">创建服务文件 ：<code>/etc/systemd/system/ollama.service</code></a></li>
+    <li><a href="#启动服务">启动服务</a></li>
+    <li><a href="#启动ollama并验证">启动ollama并验证</a></li>
+    <li><a href="#查看日志">查看日志</a></li>
+    <li><a href="#如需要-卸载">如需要 卸载</a></li>
+    <li><a href="#删除-ollama-服务">删除 ollama 服务：</a></li>
+    <li><a href="#从-bin-目录中删除-ollama-二进制文件--或-usrlocalbinusrbinbin">从 bin 目录中删除 ollama 二进制文件（、 、 或 ）：<code>/usr/local/bin``/usr/bin``/bin</code></a></li>
+    <li><a href="#删除下载的模型以及-ollama-服务用户和组">删除下载的模型以及 Ollama 服务用户和组：</a></li>
+    <li><a href="#删除已安装的库">删除已安装的库：</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    <header class="article-header">
+
+    <div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/p/"></a>
+        </h2>
+    
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 2 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+</div>
+
+</header>
+
+    <section class="article-content">
+    
+    
+    <p>date = &lsquo;2025-02-25T22:00:00+08:00&rsquo;
+draft = true
+title = &lsquo;Rockylinux9.x 装Docker版ragflow,安装ollama拉取deepseek，ragflow调用deepseek&rsquo;</p>
+<p>categories = &lsquo;ollama&rsquo;</p>
+<h1 id="rockylinux9x-安装ollama拉取deepseek安装docker版ragflow">Rockylinux9.x 安装ollama拉取deepseek,安装Docker版ragflow
+</h1><h1 id="1安装docker版ragflow">1.安装docker版ragflow
+</h1><h2 id="安装docker-ce">安装Docker CE
+</h2><p><code>dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo</code></p>
+<p><code>dnf update</code></p>
+<p><code>dnf install -y docker-ce</code></p>
+<h2 id="替换docker源">替换docker源
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">vim /etc/docker/daemon.json
+</span></span></code></pre></td></tr></table>
+</div>
+</div><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"> &#34;registry-mirrors&#34;:
+</span></span><span class="line"><span class="cl">[
+</span></span><span class="line"><span class="cl">&#34;https://docker.1ms.run&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.xuanyuan.me&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://fast360.xyz&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.m.daocloud.io&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://1ms.run&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.zhai.cm&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.gbfeng.com&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://hub.haod.eu.org&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://xdark.top&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.1ms.run&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://registry.docker-cn.com&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.registry.cyou&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker-cf.registry.cyou&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://dockerpull.com&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://dockerproxy.cn&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.1panel.live&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://hub.rat.dev&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.anyhub.us.kg&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.chenby.cn&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://dockerhub.icu&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.awsl9527.cn&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://dhub.kubesre.xyz&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.hlyun.org&#34;,
+</span></span><span class="line"><span class="cl">&#34;https://docker.m.daocloud.io&#34;
+</span></span><span class="line"><span class="cl">]
+</span></span><span class="line"><span class="cl">}
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="重启docker">重启docker
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">systemctl enable docker
+</span></span><span class="line"><span class="cl">systemctl restart docker
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="将ragflow的docker文件夹上传至homeragflow编辑docker文件夹中的env注释掉默认的轻量版取消完整版注释取消hf镜像注释">将ragflow的docker文件夹上传至/home/ragflow，编辑docker文件夹中的.env,注释掉默认的轻量版,取消完整版注释，取消HF镜像注释
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl"># RAGFLOW_IMAGE=infiniflow/ragflow:v0.16.0-slim
+</span></span><span class="line"><span class="cl">RAGFLOW_IMAGE=infiniflow/ragflow:v0.16.0
+</span></span><span class="line"><span class="cl">HF_ENDPOINT=https://hf-mirror.com
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="在homeragflowdocker目录下执行启动命令拉取docker镜像">在/home/ragflow/docker目录下执行启动命令，拉取docker镜像
+</h2><p><code>docker compose -f docker-compose.yml up -d</code></p>
+<h1 id="2安装ollama">2.安装ollama
+</h1><h2 id="手动ollama">手动ollama
+</h2><h2 id="删除旧库">删除旧库
+</h2><p><code>sudo rm -rf /usr/lib/ollama</code></p>
+<h2 id="解压ollama">解压ollama
+</h2><p><code>sudo tar -C /usr -xzf ollama-linux-amd64.tgz</code></p>
+<h2 id="启动-ollama">启动 Ollama
+</h2><p><code>ollama serve</code></p>
+<h2 id="在另一个终端中验证-ollama-是否正在运行">在另一个终端中，验证 Ollama 是否正在运行：
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">ollama -v
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="为-ollama-创建用户和组">为 Ollama 创建用户和组
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo useradd -r -s /bin/false -U -m -d /usr/share/ollama ollama
+</span></span><span class="line"><span class="cl">sudo usermod -a -G ollama $(whoami)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="创建服务文件-etcsystemdsystemollamaservice">创建服务文件 ：<code>/etc/systemd/system/ollama.service</code>
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">[Unit]
+</span></span><span class="line"><span class="cl">Description=Ollama Service
+</span></span><span class="line"><span class="cl">After=network-online.target
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">[Service]
+</span></span><span class="line"><span class="cl">ExecStart=/usr/bin/ollama serve
+</span></span><span class="line"><span class="cl">User=ollama
+</span></span><span class="line"><span class="cl">Group=ollama
+</span></span><span class="line"><span class="cl">Restart=always
+</span></span><span class="line"><span class="cl">RestartSec=3
+</span></span><span class="line"><span class="cl">Environment=&#34;PATH=$PATH&#34;
+</span></span><span class="line"><span class="cl">Environment=&#34;OLLAMA_HOST=0.0.0.0&#34;
+</span></span><span class="line"><span class="cl">#允许所有ip访问ollama,否则默认只允许本地访问
+</span></span><span class="line"><span class="cl">Environment=&#34;OLLAMA_MODELS=/home/ollama/models&#34;
+</span></span><span class="line"><span class="cl">#如果有上一行参数指定模型存放路径，请参照授权chown -R ollama:ollama /home/ollama/models
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">[Install]
+</span></span><span class="line"><span class="cl">WantedBy=default.target
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="启动服务">启动服务
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-gdscript3" data-lang="gdscript3"><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">systemctl</span> <span class="n">daemon</span><span class="o">-</span><span class="n">reload</span>
+</span></span><span class="line"><span class="cl"><span class="n">sudo</span> <span class="n">systemctl</span> <span class="n">enable</span> <span class="n">ollama</span>
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="启动ollama并验证">启动ollama并验证
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo systemctl start ollama
+</span></span><span class="line"><span class="cl">sudo systemctl status ollama
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="查看日志">查看日志
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">journalctl -e -u ollama
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="如需要-卸载">如需要 卸载
+</h2><h2 id="删除-ollama-服务">删除 ollama 服务：
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo systemctl stop ollama
+</span></span><span class="line"><span class="cl">sudo systemctl disable ollama
+</span></span><span class="line"><span class="cl">sudo rm /etc/systemd/system/ollama.service
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="从-bin-目录中删除-ollama-二进制文件--或-usrlocalbinusrbinbin">从 bin 目录中删除 ollama 二进制文件（、 、 或 ）：<code>/usr/local/bin``/usr/bin``/bin</code>
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo rm $(which ollama)
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="删除下载的模型以及-ollama-服务用户和组">删除下载的模型以及 Ollama 服务用户和组：
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo rm -r /usr/share/ollama
+</span></span><span class="line"><span class="cl">sudo userdel ollama
+</span></span><span class="line"><span class="cl">sudo groupdel ollama
+</span></span></code></pre></td></tr></table>
+</div>
+</div><h2 id="删除已安装的库">删除已安装的库：
+</h2><div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-fallback" data-lang="fallback"><span class="line"><span class="cl">sudo rm -rf /usr/local/lib/ollama
+</span></span></code></pre></td></tr></table>
+</div>
+</div>
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+        2025 kingslayermeto
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.30.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.cca7185c7f2fc2d7e516821d2f941f920cefbb406b47d06055900767843e0972.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>
