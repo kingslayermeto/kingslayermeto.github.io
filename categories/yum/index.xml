@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Yum on 野蔷薇的呼吸</title>
-        <link>https://kingslayermeto.githun.io/categories/yum/</link>
+        <link>http://localhost:1313/categories/yum/</link>
         <description>Recent content in Yum on 野蔷薇的呼吸</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>kingslayermeto</copyright>
-        <lastBuildDate>Thu, 06 Feb 2025 14:56:00 +0800</lastBuildDate><atom:link href="https://kingslayermeto.githun.io/categories/yum/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 06 Feb 2025 14:56:00 +0800</lastBuildDate><atom:link href="http://localhost:1313/categories/yum/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>rockylinux9.2 &amp;centos7.9配置本地镜像源</title>
-        <link>https://kingslayermeto.githun.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</link>
+        <link>http://localhost:1313/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</link>
         <pubDate>Thu, 06 Feb 2025 14:56:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</guid>
+        <guid>http://localhost:1313/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</guid>
         <description>&lt;p&gt;rockylinux9.2:
 创建目录，挂载iso镜像&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
