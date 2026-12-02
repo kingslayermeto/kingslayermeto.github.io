@@ -186,7 +186,7 @@ server 时钟源ip iburst
 &lt;p&gt;13.检查是否设置命令行界面超时退出&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt;vim /etc/profile
 export TMOUT=900
-&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;首发于&lt;a href="https://www.cnblogs.com/kingslayermeto/p/21873188"&gt;博客园&lt;/a&gt;。&lt;/p&gt;</description>
+&lt;/code&gt;&lt;/pre&gt;</description>
         </item>
         <item>
         <title>Rockylinux9.x 下本地部署大模型及知识库(ollama&#43;docker&#43;ragflow)</title>
