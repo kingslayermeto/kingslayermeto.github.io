@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Moodle on 野蔷薇的呼吸</title>
-        <link>https://kingslayermeto.githun.io/categories/moodle/</link>
+        <link>https://kingslayermeto.github.io/categories/moodle/</link>
         <description>Recent content in Moodle on 野蔷薇的呼吸</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>kingslayermeto</copyright>
-        <lastBuildDate>Thu, 06 Feb 2025 14:57:00 +0800</lastBuildDate><atom:link href="https://kingslayermeto.githun.io/categories/moodle/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 06 Feb 2025 14:57:00 +0800</lastBuildDate><atom:link href="https://kingslayermeto.github.io/categories/moodle/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>自建开源学习考试系统-moodle</title>
-        <link>https://kingslayermeto.githun.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</link>
+        <link>https://kingslayermeto.github.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</link>
         <pubDate>Thu, 06 Feb 2025 14:57:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</guid>
+        <guid>https://kingslayermeto.github.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</guid>
         <description>&lt;p&gt;注意：&lt;a class=&#34;link&#34; href=&#34;https://download.moodle.org/windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;moodle有windows版，优点解压即用，缺点不是很稳定。（解压、运行、直接到本文末第7步配置）&lt;/a&gt;
 &lt;a class=&#34;link&#34; href=&#34;https://docs.moodle.org/402/en/Step-by-step_Installation_Guide_for_Ubuntu&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;

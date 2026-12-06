@@ -11,189 +11,410 @@
         <title>Centos7.9默认安装后进行安全加固</title>
         <link>https://kingslayermeto.github.io/p/centos-7-9-security-hardening/</link>
         <pubDate>Fri, 24 Jul 2026 13:18:00 +0800</pubDate>
+        
         <guid>https://kingslayermeto.github.io/p/centos-7-9-security-hardening/</guid>
         <description>&lt;p&gt;1.检查是否使用PAM认证模块禁止wheel组之外的用户su为root&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/pam.d/su
-
-#%PAM-1.0
-auth            required        pam_env.so
-auth            sufficient      pam_rootok.so
-auth            required        pam_wheel.so group=wheel
-# Uncomment the following line to implicitly trust users in the "wheel" group.
-#auth           sufficient      pam_wheel.so trust use_uid
-# Uncomment the following line to require a user to be in the "wheel" group.
-#auth           required        pam_wheel.so use_uid
-auth            substack        system-auth
-auth            include         postlogin
-account         sufficient      pam_succeed_if.so uid = 0 use_uid quiet
-account         include         system-auth
-password        include         system-auth
-session         include         system-auth
-session         include         postlogin
-session         optional        pam_xauth.so
-&lt;/code&gt;&lt;/pre&gt;
-&lt;pre&gt;&lt;code&gt;usermod -G wheel root
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;2.检查重要目录或文件权限设置&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;chmod 644 /etc/security
-chmod 600 /etc/grub2.cfg
-chmod 600 /boot/grub2/grub.cfg
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;3.检查是否修改snmp默认团体字 （如安装了snmp相关工具）&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/snmp/snmpd.conf
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;修改默认community public为其他值&lt;br&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/pam.d/su
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#%PAM-1.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth            required        pam_env.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth            sufficient      pam_rootok.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth            required        pam_wheel.so group=wheel
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Uncomment the following line to implicitly trust users in the &amp;#34;wheel&amp;#34; group.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#auth           sufficient      pam_wheel.so trust use_uid
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Uncomment the following line to require a user to be in the &amp;#34;wheel&amp;#34; group.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#auth           required        pam_wheel.so use_uid
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth            substack        system-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth            include         postlogin
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account         sufficient      pam_succeed_if.so uid = 0 use_uid quiet
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account         include         system-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password        include         system-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session         include         system-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session         include         postlogin
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session         optional        pam_xauth.so
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;usermod -G wheel root
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;2.检查重要目录或文件权限设置&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod 644 /etc/security
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod 600 /etc/grub2.cfg
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod 600 /boot/grub2/grub.cfg
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;3.检查是否修改snmp默认团体字 （如安装了snmp相关工具）&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/snmp/snmpd.conf
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;修改默认community public为其他值&lt;br&gt;
 4.检查用户umask设置,文件末尾添加umask 022(注意以下①、③、④文件中的umask if else语句注释掉)&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/csh.cshrc
-vim /etc/csh.login
-vim /etc/profile
-vim /etc/bashrc或/etc/bash.bashrc
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;5.是否设置ssh登录前警告Banner&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;touch /etc/ssh_banner
-chown bin:bin /etc/ssh_banner
-chmod 644 /etc/ssh_banner
-echo " Authorized only. All activity will be monitored and reported " &amp;gt; /etc/ssh_banner
-vim /etc/ssh/sshd_config
-Banner /etc/ssh_banner
-systemctl restart  sshd
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;6.检查别名文件/etc/aliase（或/etc/mail/aliases）配置 ,删除或注释掉下面的行&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/aliases
-vim /etc/mail/aliases
-
-#games: root&#32;
-#ingres: root&#32;
-#system: root&#32;
-#toor: root&#32;
-#uucp: root&#32;
-#manager: root&#32;
-#dumper: root&#32;
-#operator: root&#32;
-#decode: root&#32;
-#root: marc&#32;
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;补充操作说明&lt;br&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/csh.cshrc
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/csh.login
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/profile
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/bashrc或/etc/bash.bashrc
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;5.是否设置ssh登录前警告Banner&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;7
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;touch /etc/ssh_banner
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chown bin:bin /etc/ssh_banner
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod 644 /etc/ssh_banner
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;echo &amp;#34; Authorized only. All activity will be monitored and reported &amp;#34; &amp;gt; /etc/ssh_banner
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/ssh/sshd_config
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;Banner /etc/ssh_banner
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;systemctl restart  sshd
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;6.检查别名文件/etc/aliase（或/etc/mail/aliases）配置 ,删除或注释掉下面的行&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/aliases
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/mail/aliases
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#games: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#ingres: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#system: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#toor: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#uucp: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#manager: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#dumper: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#operator: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#decode: root 
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#root: marc 
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;补充操作说明&lt;br&gt;
 更新后运行/usr/bin/newaliases，使改变生效&lt;br&gt;
 7.检查设备密码复杂度策略&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/pam.d/system-auth中应当使用pam_pwquality.so
-# Generated by authselect on Mon Sep  4 07:59:35 2023
-# Do not modify this file manually.
-
-auth        required                                     pam_env.so
-auth        required                                     pam_faildelay.so delay=2000000
-auth        required                                     pam_faillock.so preauth audit deny=5 even_deny_root unlock_time=600
--auth sufficient pam_fprintd.so
-auth        sufficient                                   pam_fprintd.so
-auth        [default=1 ignore=ignore success=ok]         pam_usertype.so isregular
-auth        [default=1 ignore=ignore success=ok]         pam_localuser.so
-auth        sufficient                                   pam_unix.so nullok try_first_pass
--auth sufficient pam_sss.so use_first_pass
-auth        [default=1 ignore=ignore success=ok]         pam_usertype.so isregular
-auth        sufficient                                   pam_sss.so forward_pass
-auth        [default=die]                                pam_faillock.so authfail audit deny=5 even_deny_root unlock_time=600
-auth        required                                     pam_deny.so
-auth sufficient pam_faillock.so authsucc audit deny=5 even_deny_root unlock_time=600
-
-account     required                                     pam_faillock.so
-account     required                                     pam_unix.so
-account     sufficient                                   pam_localuser.so
-account     sufficient                                   pam_usertype.so issystem
-account     [default=bad success=ok user_unknown=ignore] pam_sss.so
-account     required                                     pam_permit.so
-
-password    requisite                                    pam_pwquality.so local_users_only ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 minlen=8
-password    sufficient                                   pam_unix.so sha512 shadow nullok use_authtok remember=5
-password    sufficient                                   pam_sss.so use_authtok
-password    required                                     pam_deny.so
-
-session     optional                                     pam_keyinit.so revoke
-session     required                                     pam_limits.so
--session    optional                                     pam_systemd.so
-session     [success=1 default=ignore]                   pam_succeed_if.so service in crond quiet use_uid
-session     required                                     pam_unix.so
-session     optional                                     pam_sss.so
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;8.检查账户认证失败次数限制(centos)&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/pam.d/sshd
-#%PAM-1.0
-auth       required     pam_tally2.so deny=5 unlock_time=600 no_lock_time
-auth       required     pam_sepermit.so
-auth       substack     password-auth
-auth       include      postlogin
-# Used with polkit to reauthorize users in remote sessions
--auth      optional     pam_reauthorize.so prepare
-account    required     pam_tally2.so
-account    required     pam_nologin.so
-account    include      password-auth
-password   include      password-auth
-# pam_selinux.so close should be the first session rule
-session    required     pam_selinux.so close
-session    required     pam_loginuid.so
-# pam_selinux.so open should only be followed by sessions to be executed in the user context
-session    required     pam_selinux.so open env_params
-session    required     pam_namespace.so
-session    optional     pam_keyinit.so force revoke
-session    include      password-auth
-session    include      postlogin
-# Used with polkit to reauthorize users in remote sessions
--session   optional     pam_reauthorize.so prepare
-&lt;/code&gt;&lt;/pre&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/pam.d/system-auth
-#%PAM-1.0
-# This file is auto-generated.
-# User changes will be destroyed the next time authconfig is run.
-auth        required      pam_tally2.so deny=5 unlock_time=600
-auth        required      pam_env.so
-auth        required      pam_faildelay.so delay=2000000
-auth        sufficient    pam_fprintd.so
-auth        sufficient    pam_unix.so nullok try_first_pass
-auth        requisite     pam_succeed_if.so uid &amp;gt;= 1000 quiet_success
-auth        required      pam_deny.so
-
-account     required      pam_tally2.so
-account     required      pam_unix.so
-account     sufficient    pam_localuser.so
-account     sufficient    pam_succeed_if.so uid &amp;lt; 1000 quiet
-account     required      pam_permit.so
-
-password    requisite     pam_cracklib.so ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1
-password    requisite     pam_pwquality.so try_first_pass local_users_only retry=3 authtok_type=
-password    sufficient    pam_unix.so sha512 shadow nullok try_first_pass use_authtok remember=5
-password    required      pam_deny.so
-
-session     optional      pam_keyinit.so revoke
-session     required      pam_limits.so
--session     optional      pam_systemd.so
-session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
-session     required      pam_unix.so
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;9.检查口令最小长度&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/login.defs
-PASS_MIN_LEN    8
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;10.polkit安全配置&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;chmod 0755  /usr/bin/pkexec
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;11.检查是否配置远程日志功能&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/rsyslog.conf
- *.info @日志服务器Ip
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;12.检查是否使用NTP（网络时间协议）保持时间同步&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/chrony.conf
-server 时钟源ip iburst
-&lt;/code&gt;&lt;/pre&gt;
-&lt;p&gt;13.检查是否设置命令行界面超时退出&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;vim /etc/profile
-export TMOUT=900
-&lt;/code&gt;&lt;/pre&gt;</description>
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;25
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;26
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;27
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;28
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;29
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;30
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;31
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;32
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;33
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;34
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;35
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;36
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;37
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/pam.d/system-auth中应当使用pam_pwquality.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Generated by authselect on Mon Sep  4 07:59:35 2023
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Do not modify this file manually.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required                                     pam_env.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required                                     pam_faildelay.so delay=2000000
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required                                     pam_faillock.so preauth audit deny=5 even_deny_root unlock_time=600
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-auth sufficient pam_fprintd.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        sufficient                                   pam_fprintd.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        [default=1 ignore=ignore success=ok]         pam_usertype.so isregular
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        [default=1 ignore=ignore success=ok]         pam_localuser.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        sufficient                                   pam_unix.so nullok try_first_pass
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-auth sufficient pam_sss.so use_first_pass
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        [default=1 ignore=ignore success=ok]         pam_usertype.so isregular
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        sufficient                                   pam_sss.so forward_pass
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        [default=die]                                pam_faillock.so authfail audit deny=5 even_deny_root unlock_time=600
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required                                     pam_deny.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth sufficient pam_faillock.so authsucc audit deny=5 even_deny_root unlock_time=600
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required                                     pam_faillock.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required                                     pam_unix.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     sufficient                                   pam_localuser.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     sufficient                                   pam_usertype.so issystem
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     [default=bad success=ok user_unknown=ignore] pam_sss.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required                                     pam_permit.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    requisite                                    pam_pwquality.so local_users_only ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1 minlen=8
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    sufficient                                   pam_unix.so sha512 shadow nullok use_authtok remember=5
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    sufficient                                   pam_sss.so use_authtok
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    required                                     pam_deny.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     optional                                     pam_keyinit.so revoke
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     required                                     pam_limits.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-session    optional                                     pam_systemd.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     [success=1 default=ignore]                   pam_succeed_if.so service in crond quiet use_uid
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     required                                     pam_unix.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     optional                                     pam_sss.so
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;8.检查账户认证失败次数限制(centos)&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/pam.d/sshd
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#%PAM-1.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth       required     pam_tally2.so deny=5 unlock_time=600 no_lock_time
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth       required     pam_sepermit.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth       substack     password-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth       include      postlogin
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Used with polkit to reauthorize users in remote sessions
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-auth      optional     pam_reauthorize.so prepare
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account    required     pam_tally2.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account    required     pam_nologin.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account    include      password-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password   include      password-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# pam_selinux.so close should be the first session rule
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    required     pam_selinux.so close
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    required     pam_loginuid.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# pam_selinux.so open should only be followed by sessions to be executed in the user context
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    required     pam_selinux.so open env_params
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    required     pam_namespace.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    optional     pam_keyinit.so force revoke
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    include      password-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session    include      postlogin
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# Used with polkit to reauthorize users in remote sessions
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-session   optional     pam_reauthorize.so prepare
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt; 1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 2
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 3
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 4
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 5
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 6
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 7
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 8
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt; 9
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;10
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;11
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;12
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;13
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;14
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;15
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;16
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;17
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;18
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;19
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;20
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;21
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;22
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;23
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;24
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;25
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;26
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;27
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;28
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/pam.d/system-auth
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;#%PAM-1.0
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# This file is auto-generated.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;# User changes will be destroyed the next time authconfig is run.
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required      pam_tally2.so deny=5 unlock_time=600
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required      pam_env.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required      pam_faildelay.so delay=2000000
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        sufficient    pam_fprintd.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        sufficient    pam_unix.so nullok try_first_pass
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        requisite     pam_succeed_if.so uid &amp;gt;= 1000 quiet_success
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;auth        required      pam_deny.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required      pam_tally2.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required      pam_unix.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     sufficient    pam_localuser.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     sufficient    pam_succeed_if.so uid &amp;lt; 1000 quiet
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;account     required      pam_permit.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    requisite     pam_cracklib.so ucredit=-1 lcredit=-1 dcredit=-1 ocredit=-1
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    requisite     pam_pwquality.so try_first_pass local_users_only retry=3 authtok_type=
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    sufficient    pam_unix.so sha512 shadow nullok try_first_pass use_authtok remember=5
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;password    required      pam_deny.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     optional      pam_keyinit.so revoke
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     required      pam_limits.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;-session     optional      pam_systemd.so
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;session     required      pam_unix.so
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;9.检查口令最小长度&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/login.defs
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;PASS_MIN_LEN    8
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;10.polkit安全配置&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;chmod 0755  /usr/bin/pkexec
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;11.检查是否配置远程日志功能&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/rsyslog.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt; *.info @日志服务器Ip
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;12.检查是否使用NTP（网络时间协议）保持时间同步&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-fallback&#34; data-lang=&#34;fallback&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/chrony.conf
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;server 时钟源ip iburst
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;p&gt;13.检查是否设置命令行界面超时退出&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
+&lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code&gt;&lt;span class=&#34;lnt&#34;&gt;1
+&lt;/span&gt;&lt;span class=&#34;lnt&#34;&gt;2
+&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;
+&lt;td class=&#34;lntd&#34;&gt;
+&lt;pre tabindex=&#34;0&#34; class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-text&#34; data-lang=&#34;text&#34;&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;vim /etc/profile
+&lt;/span&gt;&lt;/span&gt;&lt;span class=&#34;line&#34;&gt;&lt;span class=&#34;cl&#34;&gt;export TMOUT=900
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description>
         </item>
         <item>
         <title>Rockylinux9.x 下本地部署大模型及知识库(ollama&#43;docker&#43;ragflow)</title>
-        <link>https://kingslayermeto.githun.io/p/rockylinux9.x-%E4%B8%8B%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%8A%E7%9F%A5%E8%AF%86%E5%BA%93ollama-docker-ragflow/</link>
+        <link>https://kingslayermeto.github.io/p/rockylinux9.x-%E4%B8%8B%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%8A%E7%9F%A5%E8%AF%86%E5%BA%93ollama-docker-ragflow/</link>
         <pubDate>Tue, 25 Feb 2025 22:00:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/rockylinux9.x-%E4%B8%8B%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%8A%E7%9F%A5%E8%AF%86%E5%BA%93ollama-docker-ragflow/</guid>
+        <guid>https://kingslayermeto.github.io/p/rockylinux9.x-%E4%B8%8B%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E5%A4%A7%E6%A8%A1%E5%9E%8B%E5%8F%8A%E7%9F%A5%E8%AF%86%E5%BA%93ollama-docker-ragflow/</guid>
         <description>&lt;p&gt;1.安装docker版ragflow&lt;/p&gt;
 &lt;p&gt;安装Docker CE&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;dnf config-manager --add-repo=https://download.docker.com/linux/centos/docker-ce.repo&lt;/code&gt;&lt;/p&gt;
@@ -449,10 +670,10 @@ export TMOUT=900
         </item>
         <item>
         <title>zabbix6.0接收snmptrap,触发告警,解析RFC1628的trap信息</title>
-        <link>https://kingslayermeto.githun.io/p/zabbix6.0%E6%8E%A5%E6%94%B6snmptrap%E8%A7%A6%E5%8F%91%E5%91%8A%E8%AD%A6%E8%A7%A3%E6%9E%90rfc1628%E7%9A%84trap%E4%BF%A1%E6%81%AF/</link>
+        <link>https://kingslayermeto.github.io/p/zabbix6.0%E6%8E%A5%E6%94%B6snmptrap%E8%A7%A6%E5%8F%91%E5%91%8A%E8%AD%A6%E8%A7%A3%E6%9E%90rfc1628%E7%9A%84trap%E4%BF%A1%E6%81%AF/</link>
         <pubDate>Sun, 16 Feb 2025 14:00:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/zabbix6.0%E6%8E%A5%E6%94%B6snmptrap%E8%A7%A6%E5%8F%91%E5%91%8A%E8%AD%A6%E8%A7%A3%E6%9E%90rfc1628%E7%9A%84trap%E4%BF%A1%E6%81%AF/</guid>
+        <guid>https://kingslayermeto.github.io/p/zabbix6.0%E6%8E%A5%E6%94%B6snmptrap%E8%A7%A6%E5%8F%91%E5%91%8A%E8%AD%A6%E8%A7%A3%E6%9E%90rfc1628%E7%9A%84trap%E4%BF%A1%E6%81%AF/</guid>
         <description>&lt;p&gt;1.配置snmptrap
 安装snmp相关工具&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -911,10 +1132,10 @@ zabbix服务器上测试&lt;/p&gt;
         </item>
         <item>
         <title>rockylinux9.5默认安装后进行安全加固</title>
-        <link>https://kingslayermeto.githun.io/p/rockylinux9.5%E9%BB%98%E8%AE%A4%E5%AE%89%E8%A3%85%E5%90%8E%E8%BF%9B%E8%A1%8C%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</link>
+        <link>https://kingslayermeto.github.io/p/rockylinux9.5%E9%BB%98%E8%AE%A4%E5%AE%89%E8%A3%85%E5%90%8E%E8%BF%9B%E8%A1%8C%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</link>
         <pubDate>Thu, 06 Feb 2025 15:00:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/rockylinux9.5%E9%BB%98%E8%AE%A4%E5%AE%89%E8%A3%85%E5%90%8E%E8%BF%9B%E8%A1%8C%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</guid>
+        <guid>https://kingslayermeto.github.io/p/rockylinux9.5%E9%BB%98%E8%AE%A4%E5%AE%89%E8%A3%85%E5%90%8E%E8%BF%9B%E8%A1%8C%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA/</guid>
         <description>&lt;p&gt;1.检查是否使用PAM认证模块禁止wheel组之外的用户su为root&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
 &lt;table class=&#34;lntable&#34;&gt;&lt;tr&gt;&lt;td class=&#34;lntd&#34;&gt;
@@ -1208,10 +1429,10 @@ zabbix服务器上测试&lt;/p&gt;
         </item>
         <item>
         <title>zabbix配合网口短信终端发送短信</title>
-        <link>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</link>
+        <link>https://kingslayermeto.github.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</link>
         <pubDate>Thu, 06 Feb 2025 14:59:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</guid>
+        <guid>https://kingslayermeto.github.io/p/zabbix%E9%85%8D%E5%90%88%E7%BD%91%E5%8F%A3%E7%9F%AD%E4%BF%A1%E7%BB%88%E7%AB%AF%E5%8F%91%E9%80%81%E7%9F%AD%E4%BF%A1/</guid>
         <description>&lt;p&gt;zabbix发送短信有两种模式:&lt;/p&gt;
 &lt;p&gt;1.使用管理-媒介-短信功能
 需要使用串口或USB接口的短信modem，官方支持的型号有Siemens MC35、Teltonika ModemCOM/G10，默认端口/dev/ttyS0，在驱动正常的情况下直接调用串口AT指令。&lt;/p&gt;
@@ -1296,10 +1517,10 @@ zabbix服务器上测试&lt;/p&gt;
         </item>
         <item>
         <title>开源动环监控——使用zabbix 6.0 的agent2监控精密空调等modbus设备</title>
-        <link>https://kingslayermeto.githun.io/p/%E5%BC%80%E6%BA%90%E5%8A%A8%E7%8E%AF%E7%9B%91%E6%8E%A7%E4%BD%BF%E7%94%A8zabbix-6.0-%E7%9A%84agent2%E7%9B%91%E6%8E%A7%E7%B2%BE%E5%AF%86%E7%A9%BA%E8%B0%83%E7%AD%89modbus%E8%AE%BE%E5%A4%87/</link>
+        <link>https://kingslayermeto.github.io/p/%E5%BC%80%E6%BA%90%E5%8A%A8%E7%8E%AF%E7%9B%91%E6%8E%A7%E4%BD%BF%E7%94%A8zabbix-6.0-%E7%9A%84agent2%E7%9B%91%E6%8E%A7%E7%B2%BE%E5%AF%86%E7%A9%BA%E8%B0%83%E7%AD%89modbus%E8%AE%BE%E5%A4%87/</link>
         <pubDate>Thu, 06 Feb 2025 14:58:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/%E5%BC%80%E6%BA%90%E5%8A%A8%E7%8E%AF%E7%9B%91%E6%8E%A7%E4%BD%BF%E7%94%A8zabbix-6.0-%E7%9A%84agent2%E7%9B%91%E6%8E%A7%E7%B2%BE%E5%AF%86%E7%A9%BA%E8%B0%83%E7%AD%89modbus%E8%AE%BE%E5%A4%87/</guid>
+        <guid>https://kingslayermeto.github.io/p/%E5%BC%80%E6%BA%90%E5%8A%A8%E7%8E%AF%E7%9B%91%E6%8E%A7%E4%BD%BF%E7%94%A8zabbix-6.0-%E7%9A%84agent2%E7%9B%91%E6%8E%A7%E7%B2%BE%E5%AF%86%E7%A9%BA%E8%B0%83%E7%AD%89modbus%E8%AE%BE%E5%A4%87/</guid>
         <description>&lt;p&gt;从zabbix6.0开始，modbus成为了官方的默认集成，modbus协议广泛的用于工业设备。
 本文前提:zabbix6.0服务器,zabbix 6.0 agent2主机,一个运行modbus slave软件（一款modbus仿真软件，本例中用其输出modbus tcp协议）的windows主机
 本文物理连接及协议参考：SCA精密空调机组通信协议
@@ -1516,10 +1737,10 @@ SCA空调机组通信协议为例&lt;/p&gt;
         </item>
         <item>
         <title>自建开源学习考试系统-moodle</title>
-        <link>https://kingslayermeto.githun.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</link>
+        <link>https://kingslayermeto.github.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</link>
         <pubDate>Thu, 06 Feb 2025 14:57:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</guid>
+        <guid>https://kingslayermeto.github.io/p/%E8%87%AA%E5%BB%BA%E5%BC%80%E6%BA%90%E5%AD%A6%E4%B9%A0%E8%80%83%E8%AF%95%E7%B3%BB%E7%BB%9F-moodle/</guid>
         <description>&lt;p&gt;注意：&lt;a class=&#34;link&#34; href=&#34;https://download.moodle.org/windows/&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;moodle有windows版，优点解压即用，缺点不是很稳定。（解压、运行、直接到本文末第7步配置）&lt;/a&gt;
 &lt;a class=&#34;link&#34; href=&#34;https://docs.moodle.org/402/en/Step-by-step_Installation_Guide_for_Ubuntu&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
@@ -1676,10 +1897,10 @@ SCA空调机组通信协议为例&lt;/p&gt;
         </item>
         <item>
         <title>rockylinux9.2 &amp;centos7.9配置本地镜像源</title>
-        <link>https://kingslayermeto.githun.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</link>
+        <link>https://kingslayermeto.github.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</link>
         <pubDate>Thu, 06 Feb 2025 14:56:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</guid>
+        <guid>https://kingslayermeto.github.io/p/rockylinux9.2-centos7.9%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E9%95%9C%E5%83%8F%E6%BA%90/</guid>
         <description>&lt;p&gt;rockylinux9.2:
 创建目录，挂载iso镜像&lt;/p&gt;
 &lt;div class=&#34;highlight&#34;&gt;&lt;div class=&#34;chroma&#34;&gt;
@@ -1820,10 +2041,10 @@ SCA空调机组通信协议为例&lt;/p&gt;
         </item>
         <item>
         <title>ESXi6.7封装驱动</title>
-        <link>https://kingslayermeto.githun.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</link>
+        <link>https://kingslayermeto.github.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</link>
         <pubDate>Thu, 06 Feb 2025 14:55:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</guid>
+        <guid>https://kingslayermeto.github.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</guid>
         <description>&lt;p&gt;方法一：
 准备工具&lt;/p&gt;
 &lt;p&gt;0.Windows10(自带powershell5.0)&lt;/p&gt;
@@ -1947,10 +2168,10 @@ Intel-Volume-Mgmt-Device_2.7.1.1002-1OEM.670.0.0.8169922-18273401.zip&lt;/p&gt;
         </item>
         <item>
         <title>df、du、fdisk、lsblk区别</title>
-        <link>https://kingslayermeto.githun.io/p/dfdufdisklsblk%E5%8C%BA%E5%88%AB/</link>
+        <link>https://kingslayermeto.github.io/p/dfdufdisklsblk%E5%8C%BA%E5%88%AB/</link>
         <pubDate>Thu, 06 Feb 2025 14:54:53 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/dfdufdisklsblk%E5%8C%BA%E5%88%AB/</guid>
+        <guid>https://kingslayermeto.github.io/p/dfdufdisklsblk%E5%8C%BA%E5%88%AB/</guid>
         <description>&lt;ol&gt;
 &lt;li&gt;df(disk free) 命令用于显示目前在 Linux 系统上的文件系统磁盘使用情况统计。
 文件-h, &amp;ndash;human-readable 使用人类可读的格式(预设值是不加这个选项的)。&lt;/li&gt;
@@ -2133,10 +2354,10 @@ Intel-Volume-Mgmt-Device_2.7.1.1002-1OEM.670.0.0.8169922-18273401.zip&lt;/p&gt;
         </item>
         <item>
         <title>MyFirstBlog</title>
-        <link>https://kingslayermeto.githun.io/p/myfirstblog/</link>
+        <link>https://kingslayermeto.github.io/p/myfirstblog/</link>
         <pubDate>Tue, 04 Feb 2025 14:33:53 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/myfirstblog/</guid>
+        <guid>https://kingslayermeto.github.io/p/myfirstblog/</guid>
         <description>&lt;p&gt;Github page+Hugo+stack theme&lt;/p&gt;
 </description>
         </item>

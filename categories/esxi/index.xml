@@ -2,17 +2,17 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
         <title>Esxi on 野蔷薇的呼吸</title>
-        <link>https://kingslayermeto.githun.io/categories/esxi/</link>
+        <link>https://kingslayermeto.github.io/categories/esxi/</link>
         <description>Recent content in Esxi on 野蔷薇的呼吸</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-cn</language>
         <copyright>kingslayermeto</copyright>
-        <lastBuildDate>Thu, 06 Feb 2025 14:55:00 +0800</lastBuildDate><atom:link href="https://kingslayermeto.githun.io/categories/esxi/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 06 Feb 2025 14:55:00 +0800</lastBuildDate><atom:link href="https://kingslayermeto.github.io/categories/esxi/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>ESXi6.7封装驱动</title>
-        <link>https://kingslayermeto.githun.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</link>
+        <link>https://kingslayermeto.github.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</link>
         <pubDate>Thu, 06 Feb 2025 14:55:00 +0800</pubDate>
         
-        <guid>https://kingslayermeto.githun.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</guid>
+        <guid>https://kingslayermeto.github.io/p/esxi6.7%E5%B0%81%E8%A3%85%E9%A9%B1%E5%8A%A8/</guid>
         <description>&lt;p&gt;方法一：
 准备工具&lt;/p&gt;
 &lt;p&gt;0.Windows10(自带powershell5.0)&lt;/p&gt;
